@@ -1,6 +1,6 @@
 # kovallent-pre-commit
 
-[pre-commit](https://pre-commit.com) hooks for [kov](https://github.com/kovallent/kovallent), installed from its prebuilt binary wheels.
+[pre-commit](https://pre-commit.com) hooks for [Kovallent](https://github.com/kovallent/kovallent), installed from its prebuilt binary wheels.
 
 ```yaml
 repos:
@@ -12,7 +12,7 @@ repos:
       - id: kov-strict   # manual stage: pre-commit run kov-strict --hook-stage manual --all-files
 ```
 
-kov's own hooks are `language: rust`, so pre-commit builds kov from source on first run: every contributor needs Rust and a C compiler, and waits through a compile. This repository declares the same hooks, with the same `files` patterns, as `language: python` and pins `kovallent==0.18.0`, which pip installs from the prebuilt wheels kov publishes to PyPI (Linux x86_64 and aarch64, glibc and musl; macOS x86_64 and arm64; Windows x86_64). Nobody needs a toolchain and nothing compiles. A platform without a wheel falls back to building kov's source distribution, which needs Rust again. This repository's version follows kov's: tag `vX.Y.Z` pins `kovallent==X.Y.Z`, and CI fails if the two ever differ.
+Kovallent's own hooks are `language: rust`, so pre-commit builds Kovallent from source on first run: every contributor needs Rust and a C compiler, and waits through a compile. This repository declares the same hooks, with the same `files` patterns, as `language: python` and pins `kovallent==0.18.0`, which pip installs from the prebuilt wheels Kovallent publishes to PyPI (Linux x86_64 and aarch64, glibc and musl; macOS x86_64 and arm64; Windows x86_64). Nobody needs a toolchain and nothing compiles. A platform without a wheel falls back to building Kovallent's source distribution, which needs Rust again. This repository's version follows Kovallent's: tag `vX.Y.Z` pins `kovallent==X.Y.Z`, and CI fails if the two ever differ.
 
 ## Renamed from kv-cli
 
